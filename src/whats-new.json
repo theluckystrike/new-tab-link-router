@@ -1,0 +1,11 @@
+{
+	"id": "new-tab-link-router",
+	"name": "New Tab Link Router",
+	"version": "1.0.0",
+	"changes": [
+		"An interactive routing rule tester modal."
+	],
+	"tip": "",
+	"thanks": "Thank you for using New Tab Link Router.",
+	"related": []
+}

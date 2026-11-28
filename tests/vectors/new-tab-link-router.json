@@ -1,0 +1,391 @@
+{
+ "slug": "new-tab-link-router",
+ "module": "new-tab-link-router/src/router-engine",
+ "function": "evaluateRouterVector",
+ "cases": [
+  {
+   "name": "default free route opens clicked internal link in a new tab",
+   "args": [
+    {
+     "action": "resolve",
+     "ctx": {
+      "filePath": "Notes/Alpha.md",
+      "tags": [],
+      "source": "internal-link",
+      "activeLeafId": "leaf-1",
+      "activeLeafPinned": false,
+      "openTabs": [
+       {
+        "leafId": "leaf-1",
+        "filePath": "Home.md",
+        "pinned": false,
+        "dirty": false,
+        "lastAccessed": 100
+       }
+      ],
+      "modifiers": {
+       "altKey": false,
+       "shiftKey": false,
+       "modKey": false
+      }
+     },
+     "settings": {
+      "enabled": true,
+      "routeInternalLinks": true,
+      "routeFileExplorer": true,
+      "deduplicateTabs": true,
+      "respectPinnedTabs": true,
+      "showStatusBar": true,
+      "enableRoutingRules": false,
+      "rules": [],
+      "enableModifierInversion": false,
+      "inversionModifier": "alt",
+      "enableMaxTabCap": false,
+      "maxOpenTabs": 12
+     },
+     "isProActive": false
+    }
+   ],
+   "expected": {
+    "action": "open",
+    "target": "new-tab",
+    "existingLeafId": null,
+    "matchedRuleId": null,
+    "invertedByModifier": false,
+    "pinnedProtected": false
+   }
+  },
+  {
+   "name": "deduplication focuses existing open tab instead of opening duplicate",
+   "args": [
+    {
+     "action": "resolve",
+     "ctx": {
+      "filePath": "Notes/Alpha.md",
+      "tags": [],
+      "source": "file-explorer",
+      "activeLeafId": "leaf-1",
+      "activeLeafPinned": false,
+      "openTabs": [
+       {
+        "leafId": "leaf-1",
+        "filePath": "Home.md",
+        "pinned": false,
+        "dirty": false,
+        "lastAccessed": 100
+       },
+       {
+        "leafId": "leaf-2",
+        "filePath": "Notes/Alpha.md",
+        "pinned": false,
+        "dirty": false,
+        "lastAccessed": 90
+       }
+      ],
+      "modifiers": {
+       "altKey": false,
+       "shiftKey": false,
+       "modKey": false
+      }
+     },
+     "settings": {
+      "enabled": true,
+      "routeInternalLinks": true,
+      "routeFileExplorer": true,
+      "deduplicateTabs": true,
+      "respectPinnedTabs": true,
+      "showStatusBar": true,
+      "enableRoutingRules": false,
+      "rules": [],
+      "enableModifierInversion": false,
+      "inversionModifier": "alt",
+      "enableMaxTabCap": false,
+      "maxOpenTabs": 12
+     },
+     "isProActive": false
+    }
+   ],
+   "expected": {
+    "action": "focus-existing",
+    "target": "new-tab",
+    "existingLeafId": "leaf-2",
+    "matchedRuleId": null,
+    "invertedByModifier": false,
+    "pinnedProtected": false
+   }
+  },
+  {
+   "name": "paused router passes clicks through without interception",
+   "args": [
+    {
+     "action": "resolve",
+     "ctx": {
+      "filePath": "Notes/Alpha.md",
+      "tags": [],
+      "source": "internal-link",
+      "activeLeafId": "leaf-1",
+      "activeLeafPinned": false,
+      "openTabs": [],
+      "modifiers": {
+       "altKey": false,
+       "shiftKey": false,
+       "modKey": false
+      }
+     },
+     "settings": {
+      "enabled": false,
+      "routeInternalLinks": true,
+      "routeFileExplorer": true,
+      "deduplicateTabs": true,
+      "respectPinnedTabs": true,
+      "showStatusBar": true,
+      "enableRoutingRules": false,
+      "rules": [],
+      "enableModifierInversion": false,
+      "inversionModifier": "alt",
+      "enableMaxTabCap": false,
+      "maxOpenTabs": 12
+     },
+     "isProActive": false
+    }
+   ],
+   "expected": {
+    "action": "passthrough",
+    "target": "current-tab",
+    "existingLeafId": null,
+    "matchedRuleId": null,
+    "invertedByModifier": false,
+    "pinnedProtected": false
+   }
+  },
+  {
+   "name": "pinned active tab protection upgrades current-tab to new-tab",
+   "args": [
+    {
+     "action": "resolve",
+     "ctx": {
+      "filePath": "Notes/Beta.md",
+      "tags": [],
+      "source": "internal-link",
+      "activeLeafId": "leaf-1",
+      "activeLeafPinned": true,
+      "openTabs": [
+       {
+        "leafId": "leaf-1",
+        "filePath": "Home.md",
+        "pinned": true,
+        "dirty": false,
+        "lastAccessed": 100
+       }
+      ],
+      "modifiers": {
+       "altKey": true,
+       "shiftKey": false,
+       "modKey": false
+      }
+     },
+     "settings": {
+      "enabled": true,
+      "routeInternalLinks": true,
+      "routeFileExplorer": true,
+      "deduplicateTabs": true,
+      "respectPinnedTabs": true,
+      "showStatusBar": true,
+      "enableRoutingRules": false,
+      "rules": [],
+      "enableModifierInversion": true,
+      "inversionModifier": "alt",
+      "enableMaxTabCap": false,
+      "maxOpenTabs": 12
+     },
+     "isProActive": true
+    }
+   ],
+   "expected": {
+    "action": "open",
+    "target": "new-tab",
+    "existingLeafId": null,
+    "matchedRuleId": null,
+    "invertedByModifier": true,
+    "pinnedProtected": true
+   }
+  },
+  {
+   "name": "pro extension rule routes PDF to split right pane",
+   "args": [
+    {
+     "action": "resolve",
+     "ctx": {
+      "filePath": "Docs/Manual.pdf",
+      "tags": [],
+      "source": "internal-link",
+      "activeLeafId": "leaf-1",
+      "activeLeafPinned": false,
+      "openTabs": [],
+      "modifiers": {
+       "altKey": false,
+       "shiftKey": false,
+       "modKey": false
+      }
+     },
+     "settings": {
+      "enabled": true,
+      "routeInternalLinks": true,
+      "routeFileExplorer": true,
+      "deduplicateTabs": true,
+      "respectPinnedTabs": true,
+      "showStatusBar": true,
+      "enableRoutingRules": true,
+      "rules": [
+       {
+        "id": "r-pdf",
+        "name": "PDF split right",
+        "enabled": true,
+        "matchType": "extension",
+        "pattern": "pdf, base",
+        "target": "split-right",
+        "deduplicate": true
+       }
+      ],
+      "enableModifierInversion": false,
+      "inversionModifier": "alt",
+      "enableMaxTabCap": false,
+      "maxOpenTabs": 12
+     },
+     "isProActive": true
+    }
+   ],
+   "expected": {
+    "action": "open",
+    "target": "split-right",
+    "existingLeafId": null,
+    "matchedRuleId": "r-pdf",
+    "invertedByModifier": false,
+    "pinnedProtected": false
+   }
+  },
+  {
+   "name": "pro modifier inversion turns new-tab into current-tab when active tab is unpinned",
+   "args": [
+    {
+     "action": "resolve",
+     "ctx": {
+      "filePath": "Notes/Quick.md",
+      "tags": [],
+      "source": "internal-link",
+      "activeLeafId": "leaf-1",
+      "activeLeafPinned": false,
+      "openTabs": [],
+      "modifiers": {
+       "altKey": true,
+       "shiftKey": false,
+       "modKey": false
+      }
+     },
+     "settings": {
+      "enabled": true,
+      "routeInternalLinks": true,
+      "routeFileExplorer": true,
+      "deduplicateTabs": true,
+      "respectPinnedTabs": true,
+      "showStatusBar": true,
+      "enableRoutingRules": false,
+      "rules": [],
+      "enableModifierInversion": true,
+      "inversionModifier": "alt",
+      "enableMaxTabCap": false,
+      "maxOpenTabs": 12
+     },
+     "isProActive": true
+    }
+   ],
+   "expected": {
+    "action": "open",
+    "target": "current-tab",
+    "existingLeafId": null,
+    "matchedRuleId": null,
+    "invertedByModifier": true,
+    "pinnedProtected": false
+   }
+  },
+  {
+   "name": "lru cap selects oldest unmodified unpinned non-active tab",
+   "args": [
+    {
+     "action": "lru",
+     "openTabs": [
+      {
+       "leafId": "leaf-pin",
+       "filePath": "Pin.md",
+       "pinned": true,
+       "dirty": false,
+       "lastAccessed": 1
+      },
+      {
+       "leafId": "leaf-dirty",
+       "filePath": "Dirty.md",
+       "pinned": false,
+       "dirty": true,
+       "lastAccessed": 2
+      },
+      {
+       "leafId": "leaf-old",
+       "filePath": "Old.md",
+       "pinned": false,
+       "dirty": false,
+       "lastAccessed": 5
+      },
+      {
+       "leafId": "leaf-active",
+       "filePath": "Active.md",
+       "pinned": false,
+       "dirty": false,
+       "lastAccessed": 10
+      }
+     ],
+     "maxOpenTabs": 4,
+     "activeLeafId": "leaf-active",
+     "openingNewTab": true
+    }
+   ],
+   "expected": [
+    "leaf-old"
+   ]
+  },
+  {
+   "name": "duplicate cleanup keeps pinned tab and closes only unmodified unpinned duplicate",
+   "args": [
+    {
+     "action": "dedup",
+     "openTabs": [
+      {
+       "leafId": "leaf-1",
+       "filePath": "Notes/A.md",
+       "pinned": true,
+       "dirty": false,
+       "lastAccessed": 10
+      },
+      {
+       "leafId": "leaf-2",
+       "filePath": "Notes/A.md",
+       "pinned": false,
+       "dirty": false,
+       "lastAccessed": 20
+      },
+      {
+       "leafId": "leaf-3",
+       "filePath": "Notes/A.md",
+       "pinned": false,
+       "dirty": true,
+       "lastAccessed": 30
+      }
+     ],
+     "activeLeafId": "leaf-1"
+    }
+   ],
+   "expected": [
+    "leaf-2"
+   ]
+  }
+ ]
+}

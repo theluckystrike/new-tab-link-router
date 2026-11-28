@@ -1,0 +1,54 @@
+[
+	{
+		"feature": "new-tab-default",
+		"caption": "Clicked internal links and File Explorer items open in a new tab by default.",
+		"note": "Home.md",
+		"wait": 700
+	},
+	{
+		"feature": "deduplication",
+		"caption": "Tab deduplication focuses an existing open tab instead of opening a duplicate.",
+		"note": "Home.md",
+		"wait": 700
+	},
+	{
+		"feature": "status-bar-toggle",
+		"caption": "Status-bar quick toggle shows routing state and pauses or resumes on click.",
+		"note": "Home.md",
+		"wait": 700
+	},
+	{
+		"feature": "routing-rules",
+		"caption": "Pro routing rules map folders, tags, and extensions to split panes or pinned tabs.",
+		"note": "Home.md",
+		"commands": ["new-tab-link-router:configure-routing-rules"],
+		"wait": 700
+	},
+	{
+		"feature": "modifier-inversion",
+		"caption": "Pro modifier-key inversion toggles between new tab and current tab on click.",
+		"note": "Home.md",
+		"wait": 700
+	},
+	{
+		"feature": "lru-tab-cap",
+		"caption": "Pro max-tab cap closes least-recently-used unmodified tabs automatically.",
+		"note": "Home.md",
+		"wait": 700
+	},
+	{
+		"feature": "rule-tester",
+		"caption": "Pro routing rule tester simulates matches, deduplication, and LRU eviction.",
+		"note": "Home.md",
+		"commands": ["new-tab-link-router:open-rule-tester"],
+		"wait": 700
+	},
+	{
+		"feature": "new-tab-link-router",
+		"caption": "Walkthrough of default new-tab routing, deduplication, and Pro rule testing.",
+		"frames": [
+			{ "note": "Home.md", "hold": 900 },
+			{ "note": "Home.md", "commands": ["new-tab-link-router:open-rule-tester"], "hold": 1200 }
+		]
+	}
+]
