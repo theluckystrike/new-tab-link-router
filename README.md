@@ -8,7 +8,7 @@ Every routing decision, deduplication check, custom rule evaluation, modifier-ke
 
 <img src="https://raw.githubusercontent.com/theluckystrike/new-tab-link-router/HEAD/docs/new-tab-link-router.gif" alt="Clicking internal links and File Explorer notes to open in new tabs and focus existing open tabs" width="720">
 
-Pro costs $15 one time or $5 a month. Choose [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&metadata_source=new-tab-link-router) or the [$15 one-time offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&frequency=one-time&metadata_source=new-tab-link-router).
+Pro costs $29 one time or $9 a month. Choose [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&metadata_source=new-tab-link-router) or the [$29 one-time offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=new-tab-link-router).
 
 ### Open internal links and File Explorer items in a new tab
 
@@ -73,7 +73,7 @@ The command "What Pro adds" shows each paid feature with an interactive demo on 
 - Enforce a maximum open-tab cap that automatically closes least-recently-used unmodified tabs while protecting pinned notes.
 - Preview rule matches, modifier inversions, deduplication, and LRU tab eviction on any note in the interactive rule tester modal.
 
-Sponsor $5 a month, or $15 once. When you have paid $15 in total, Pro stays on.
+Sponsor $9 a month, or $29 once. When you have paid $29 in total, Pro stays on.
 
 ## Settings
 
@@ -111,7 +111,7 @@ If a file is already open in a pinned tab, deduplication prefers focusing that p
 
 ## Payment, account and network
 
-The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $5 a month or more, or $15 once. A total payment of $15 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.
+The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $9 a month or more, or $29 once. A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.
 
 [One payment turns on Pro in every NoteMods plugin](https://notemods.com/pro/).
 
