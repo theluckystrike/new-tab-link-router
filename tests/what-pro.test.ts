@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { missingGates, whatProModel, whatProUrl } from '../src/license/github-obsidian';
+import { missingGates, PRO_VALUE_HEADLINE, whatProModel, whatProUrl } from '../src/license/github-obsidian';
+import {
+	PRO_MONTHLY_CHECKOUT_URL_V2,
+	PRO_SPONSOR_CHECKOUT_URL_V2,
+	TIER2_CUTOFF_MS,
+	monthlySponsorUrl,
+} from '../src/license/github';
 import { PRO_FEATURES } from '../src/pro-features';
 import { PRO_UI, SPONSORS } from '../src/pro';
 import { SAMPLE_ROUTER_DATA, whatProFeatures } from '../src/what-pro';
@@ -59,18 +65,25 @@ describe('What Pro adds: feature list', () => {
 });
 
 describe('What Pro adds: price and button', () => {
-	it('the Sponsor $15 once button opens the one-time tab with metadata_source=<plugin id>-whatpro', () => {
+	it('the Sponsor $29 once and $9/mo buttons open the dual-tier checkout URLs with metadata_source', () => {
 		const m = whatProModel(
 			null,
 			{ pluginId: manifest.id, features: PRO_FEATURES, priceText: PRO_UI.priceText },
 			SPONSORS,
 		);
-		expect(m.sponsorText).toBe('Sponsor $15 once');
+		expect(m.sponsorText).toBe('Sponsor $29 once');
 		expect(m.sponsorUrl).toBe(
-			'https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&frequency=one-time&metadata_source=new-tab-link-router-whatpro-all',
+			'https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=new-tab-link-router-whatpro-all',
 		);
 		expect(m.sponsorUrl).toBe(whatProUrl(SPONSORS, manifest.id));
 		expect(m.priceText).toBe(PRO_UI.priceText);
+		expect(TIER2_CUTOFF_MS).toBe(Date.parse('2026-12-04T00:00:00Z'));
+		expect(PRO_SPONSOR_CHECKOUT_URL_V2).toContain('tier_id=690565&frequency=one-time');
+		expect(PRO_MONTHLY_CHECKOUT_URL_V2).toContain('tier_id=690564&frequency=recurring');
+		expect(monthlySponsorUrl({ ...SPONSORS, source: manifest.id })).toContain(
+			'tier_id=690564&frequency=recurring',
+		);
+		expect(PRO_VALUE_HEADLINE).toContain('278+');
 	});
 });
 

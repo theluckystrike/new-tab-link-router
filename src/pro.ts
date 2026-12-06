@@ -15,7 +15,7 @@ export const SPONSORS: SponsorsConfig = {
 export const PRO_UI = {
 	proSummary:
 		'Pro adds per-folder, per-tag, and per-file-type routing rules (such as split right pane or pinned tab), modifier-key inversions, a max-tab cap with LRU auto-close of unmodified tabs, and an interactive routing rule tester modal.',
-	priceText: 'Sponsor $9 a month, or $29 once. When you have paid $29 in total, Pro stays on.',
+	priceText: 'Sponsor $9/mo (cancel anytime), or $29 once for lifetime Pro. When you have paid $29 in total, Pro stays on.',
 };
 
 export type ProUpgradeSurface = 'rules' | 'modifiers' | 'lru' | 'tester' | 'settings';

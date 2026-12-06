@@ -8,7 +8,7 @@ Every routing decision, deduplication check, custom rule evaluation, modifier-ke
 
 <img src="https://raw.githubusercontent.com/theluckystrike/new-tab-link-router/HEAD/docs/new-tab-link-router.gif" alt="Clicking internal links and File Explorer notes to open in new tabs and focus existing open tabs" width="720">
 
-Pro costs $29 one time or $9 a month. Choose [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&metadata_source=new-tab-link-router) or the [$29 one-time offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=new-tab-link-router).
+Pro costs $29 one time or $9 a month (cancel anytime). Choose [$9/mo monthly](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=new-tab-link-router) or the [$29 lifetime offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=new-tab-link-router).
 
 ### Open internal links and File Explorer items in a new tab
 
@@ -73,7 +73,7 @@ The command "What Pro adds" shows each paid feature with an interactive demo on 
 - Enforce a maximum open-tab cap that automatically closes least-recently-used unmodified tabs while protecting pinned notes.
 - Preview rule matches, modifier inversions, deduplication, and LRU tab eviction on any note in the interactive rule tester modal.
 
-Sponsor $9 a month, or $29 once. When you have paid $29 in total, Pro stays on.
+Sponsor $9/mo (cancel anytime), or $29 once for lifetime Pro. When you have paid $29 in total, Pro stays on.
 
 ## Settings
 

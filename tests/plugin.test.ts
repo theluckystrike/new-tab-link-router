@@ -4,6 +4,7 @@ import manifest from '../manifest.json';
 import NewTabLinkRouterPlugin from '../src/main';
 import { proUpgradeUrl } from '../src/pro';
 import { NewTabLinkRouterSettingTab } from '../src/settings';
+import { RuleManagerModal, RuleTesterModal } from '../src/modals';
 
 function createMockFile(app: App, path: string): TFile {
 	const fileCtor = TFile as unknown as { create__(vault: unknown, path: string): TFile };
@@ -275,6 +276,60 @@ describe('NewTabLinkRouterPlugin', () => {
 		expect(decision.action).toBe('focus-existing');
 		expect(decision.existingLeafId).toBe('leaf-deferred');
 		expect(app.workspace.revealLeaf).toHaveBeenCalledWith(deferredLeaf);
+
+		plugin.onunload();
+	});
+
+	it('exposes ARIA labels, Alt+ArrowUp rule reordering, and live tester status region in modals', async () => {
+		const app = new App();
+		const plugin = new NewTabLinkRouterPlugin(app, manifest);
+		await plugin.onload();
+		vi.spyOn(plugin, 'isProActive').mockReturnValue(true);
+
+		plugin.settings.rules = [
+			{
+				id: 'r1',
+				name: 'Daily notes',
+				enabled: true,
+				matchType: 'folder',
+				pattern: 'Daily',
+				target: 'pinned-tab',
+				deduplicate: true,
+			},
+			{
+				id: 'r2',
+				name: 'PDFs right',
+				enabled: true,
+				matchType: 'extension',
+				pattern: 'pdf',
+				target: 'split-right',
+				deduplicate: true,
+			},
+		];
+
+		const manager = new RuleManagerModal(app, plugin);
+		manager.onOpen();
+
+		expect(manager.contentEl.querySelector('.ntlr-toolbar')?.getAttribute('role')).toBe('toolbar');
+		expect(manager.contentEl.querySelector('.ntlr-rule-list')?.getAttribute('role')).toBe('list');
+		const rows = manager.contentEl.querySelectorAll<HTMLElement>('.ntlr-rule-row');
+		expect(rows.length).toBe(2);
+		expect(rows[0]?.getAttribute('role')).toBe('listitem');
+		expect(rows[0]?.querySelector('.ntlr-rule-name')?.getAttribute('aria-label')).toBe('Rule name');
+		expect(rows[0]?.querySelector('.ntlr-rule-pattern')?.getAttribute('aria-label')).toBe('Match pattern');
+
+		// Alt+ArrowUp on second rule moves it to index 0
+		rows[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', altKey: true, bubbles: true }));
+		const reordered = manager.contentEl.querySelectorAll<HTMLElement>('.ntlr-rule-row');
+		expect(reordered[0]?.getAttribute('data-rule-id')).toBe('r2');
+		manager.onClose();
+
+		const tester = new RuleTesterModal(app, plugin, 'Docs/Spec.pdf');
+		tester.onOpen();
+		const resultEl = tester.contentEl.querySelector('.ntlr-tester-result');
+		expect(resultEl?.getAttribute('role')).toBe('status');
+		expect(resultEl?.getAttribute('aria-live')).toBe('polite');
+		tester.onClose();
 
 		plugin.onunload();
 	});

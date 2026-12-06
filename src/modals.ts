@@ -84,7 +84,10 @@ export class RuleManagerModal extends Modal {
 			);
 		}
 
-		const toolbar = contentEl.createDiv({ cls: 'ntlr-toolbar' });
+		const toolbar = contentEl.createDiv({
+			cls: 'ntlr-toolbar',
+			attr: { role: 'toolbar', 'aria-label': 'Routing rule actions' },
+		});
 		const addBtn = toolbar.createEl('button', {
 			cls: 'mod-cta',
 			text: 'Add rule',
@@ -118,7 +121,10 @@ export class RuleManagerModal extends Modal {
 			this.render();
 		});
 
-		const listEl = contentEl.createDiv({ cls: 'ntlr-rule-list' });
+		const listEl = contentEl.createDiv({
+			cls: 'ntlr-rule-list',
+			attr: { role: 'list', 'aria-label': 'Routing rules' },
+		});
 		if (this.rules.length === 0) {
 			listEl.createDiv({
 				cls: 'ntlr-empty',
@@ -148,11 +154,37 @@ export class RuleManagerModal extends Modal {
 	}
 
 	private renderRuleRow(container: HTMLElement, rule: RoutingRule, index: number): void {
-		const card = container.createDiv({ cls: 'ntlr-rule-row' });
+		const card = container.createDiv({
+			cls: 'ntlr-rule-row',
+			attr: { role: 'listitem', 'data-rule-id': rule.id },
+		});
+		card.addEventListener('keydown', (evt: KeyboardEvent) => {
+			if ((evt.metaKey || evt.ctrlKey) && evt.key === 'Enter') {
+				evt.preventDefault();
+				void this.handleSave();
+				return;
+			}
+			if (!evt.altKey || evt.ctrlKey || evt.metaKey || evt.shiftKey) return;
+			if (evt.key === 'ArrowUp' && index > 0) {
+				evt.preventDefault();
+				const prev = this.rules[index - 1];
+				if (!prev) return;
+				this.rules[index - 1] = rule;
+				this.rules[index] = prev;
+				this.render();
+			} else if (evt.key === 'ArrowDown' && index < this.rules.length - 1) {
+				evt.preventDefault();
+				const next = this.rules[index + 1];
+				if (!next) return;
+				this.rules[index + 1] = rule;
+				this.rules[index] = next;
+				this.render();
+			}
+		});
 		const top = card.createDiv({ cls: 'ntlr-rule-top' });
 
 		const enabledInput = top.createEl('input', {
-			attr: { type: 'checkbox', 'aria-label': 'Enable rule' },
+			attr: { type: 'checkbox', 'aria-label': `Enable rule ${rule.name || index + 1}` },
 		});
 		enabledInput.checked = rule.enabled;
 		enabledInput.addEventListener('change', () => {
@@ -161,7 +193,7 @@ export class RuleManagerModal extends Modal {
 
 		const nameInput = top.createEl('input', {
 			cls: 'ntlr-rule-name',
-			attr: { type: 'text', placeholder: 'Rule name' },
+			attr: { type: 'text', placeholder: 'Rule name', 'aria-label': 'Rule name' },
 		});
 		nameInput.value = rule.name;
 		nameInput.addEventListener('input', () => {
@@ -210,7 +242,10 @@ export class RuleManagerModal extends Modal {
 
 		const fields = card.createDiv({ cls: 'ntlr-rule-fields' });
 
-		const typeSelect = fields.createEl('select', { cls: 'dropdown' });
+		const typeSelect = fields.createEl('select', {
+			cls: 'dropdown',
+			attr: { 'aria-label': 'Match type' },
+		});
 		for (const [key, label] of Object.entries(RULE_MATCH_TYPE_LABELS)) {
 			const opt = typeSelect.createEl('option', { value: key, text: label });
 			if (key === rule.matchType) opt.selected = true;
@@ -224,14 +259,21 @@ export class RuleManagerModal extends Modal {
 
 		const patternInput = fields.createEl('input', {
 			cls: 'ntlr-rule-pattern',
-			attr: { type: 'text', placeholder: 'Daily or #reference or pdf, base' },
+			attr: {
+				type: 'text',
+				placeholder: 'Daily or #reference or pdf, base',
+				'aria-label': 'Match pattern',
+			},
 		});
 		patternInput.value = rule.pattern;
 		patternInput.addEventListener('input', () => {
 			rule.pattern = patternInput.value;
 		});
 
-		const targetSelect = fields.createEl('select', { cls: 'dropdown' });
+		const targetSelect = fields.createEl('select', {
+			cls: 'dropdown',
+			attr: { 'aria-label': 'Route target' },
+		});
 		for (const [key, label] of Object.entries(ROUTE_TARGET_LABELS)) {
 			const opt = targetSelect.createEl('option', { value: key, text: label });
 			if (key === rule.target) opt.selected = true;
@@ -380,7 +422,10 @@ export class RuleTesterModal extends Modal {
 				});
 			});
 
-		this.resultContainer = contentEl.createDiv({ cls: 'ntlr-tester-result' });
+		this.resultContainer = contentEl.createDiv({
+			cls: 'ntlr-tester-result',
+			attr: { role: 'status', 'aria-live': 'polite', 'aria-label': 'Routing simulation result' },
+		});
 		this.updateResult();
 
 		const footer = contentEl.createDiv({ cls: 'ntlr-footer' });

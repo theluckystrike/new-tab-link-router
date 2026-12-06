@@ -1,9 +1,11 @@
 {
 	"id": "new-tab-link-router",
 	"name": "New Tab Link Router",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"changes": [
-		"An interactive routing rule tester modal."
+		"Added ARIA labels, list semantics, and Alt+ArrowUp/ArrowDown keyboard reordering in Routing rules.",
+		"Added live status region announcements to the Routing rule tester and aria-pressed state to the status bar.",
+		"Added both $29 lifetime and $9/mo (cancel anytime) GitHub Sponsors checkout options."
 	],
 	"tip": "",
 	"thanks": "Thank you for using New Tab Link Router.",

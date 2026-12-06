@@ -105,6 +105,8 @@ export default class NewTabLinkRouterPlugin extends Plugin {
 		bindPro(null);
 		bindWhatPro(null);
 		this.leafAccessTimes.clear();
+		this.statusBarEl = null;
+		this.settingTab = null;
 	}
 
 	isProActive(): boolean {
@@ -815,6 +817,7 @@ export default class NewTabLinkRouterPlugin extends Plugin {
 		this.statusBarEl.toggleClass('ntlr-hidden', !this.settings.showStatusBar);
 		this.statusBarEl.toggleClass('ntlr-status-paused', !this.settings.enabled);
 		this.statusBarEl.setText(this.settings.enabled ? 'New tab: On' : 'New tab: Paused');
+		this.statusBarEl.setAttribute('aria-pressed', this.settings.enabled ? 'true' : 'false');
 		this.statusBarEl.setAttribute(
 			'aria-label',
 			this.settings.enabled ? 'New-tab routing enabled (click to pause)' : 'New-tab routing paused (click to enable)',
