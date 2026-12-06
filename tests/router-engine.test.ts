@@ -207,4 +207,39 @@ describe('router-engine helpers', () => {
 		const emptyCap = normalizeSettings({ maxOpenTabs: '' as unknown as number });
 		expect(emptyCap.maxOpenTabs).toBe(12);
 	});
+
+	it('handles trailing folder glob patterns and focuses the most recently accessed duplicate tab', () => {
+		const rule = {
+			id: 'glob-folder',
+			name: 'Daily glob',
+			enabled: true,
+			matchType: 'folder' as const,
+			pattern: 'Daily/**, Archive/*',
+			target: 'split-right' as const,
+			deduplicate: true,
+		};
+		expect(matchesRule(rule, 'Daily/2026-12-06.md', [])).toBe(true);
+		expect(matchesRule(rule, 'Archive/old.md', [])).toBe(true);
+		expect(matchesRule(rule, 'Notes/other.md', [])).toBe(false);
+
+		const settings = normalizeSettings({ deduplicateTabs: true });
+		const decision = resolveRoute(
+			{
+				filePath: 'Notes/Project.md',
+				tags: [],
+				source: 'internal-link',
+				activeLeafId: 'leaf-other',
+				activeLeafPinned: false,
+				openTabs: [
+					{ leafId: 'leaf-older', filePath: 'Notes/Project.md', pinned: false, dirty: false, lastAccessed: 100 },
+					{ leafId: 'leaf-newer', filePath: 'Notes/Project.md', pinned: false, dirty: false, lastAccessed: 500 },
+				],
+				modifiers: { altKey: false, shiftKey: false, modKey: false },
+			},
+			settings,
+			false,
+		);
+		expect(decision.action).toBe('focus-existing');
+		expect(decision.existingLeafId).toBe('leaf-newer');
+	});
 });

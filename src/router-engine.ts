@@ -82,7 +82,8 @@ export function matchesRule(
 
 	if (rule.matchType === 'folder') {
 		for (const token of tokens) {
-			const folder = normalizeVaultPath(token).toLowerCase();
+			const strippedGlob = token.replace(/\/+\*+$/, '');
+			const folder = normalizeVaultPath(strippedGlob).toLowerCase();
 			if (!folder) continue;
 			if (lowerPath === folder || lowerPath.startsWith(`${folder}/`)) {
 				return true;
@@ -133,7 +134,8 @@ export function findExistingTabForPath(openTabs: readonly OpenTabInfo[], filePat
 	const matches = openTabs.filter((tab) => normalizeVaultPath(tab.filePath) === normalized);
 	if (matches.length === 0) return null;
 	const pinnedMatch = matches.find((tab) => tab.pinned);
-	return pinnedMatch ?? matches[0] ?? null;
+	if (pinnedMatch) return pinnedMatch;
+	return matches.reduce((best, tab) => (tab.lastAccessed > best.lastAccessed ? tab : best), matches[0]!);
 }
 
 export function resolveRoute(

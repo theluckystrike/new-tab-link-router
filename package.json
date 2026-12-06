@@ -1,6 +1,6 @@
 {
   "name": "new-tab-link-router",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Open clicked internal links and File Explorer items in a new tab by default, with tab deduplication and Pro routing rules.",
   "main": "main.js",

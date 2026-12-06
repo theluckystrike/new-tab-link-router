@@ -1,11 +1,11 @@
 {
   "id": "new-tab-link-router",
   "name": "New Tab Link Router",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minAppVersion": "1.13.4",
   "description": "Open clicked internal links and File Explorer items in a new tab by default, with tab deduplication and Pro routing rules.",
   "author": "Michael Lip",
   "authorUrl": "https://github.com/theluckystrike",
-  "fundingUrl": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565",
+  "fundingUrl": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time",
   "isDesktopOnly": false
 }

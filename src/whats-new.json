@@ -1,11 +1,10 @@
 {
 	"id": "new-tab-link-router",
 	"name": "New Tab Link Router",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"changes": [
-		"Added ARIA labels, list semantics, and Alt+ArrowUp/ArrowDown keyboard reordering in Routing rules.",
-		"Added live status region announcements to the Routing rule tester and aria-pressed state to the status bar.",
-		"Added both $29 lifetime and $9/mo (cancel anytime) GitHub Sponsors checkout options."
+		"Normalized trailing glob suffixes (/* and /**) in folder routing rules so common folder patterns match reliably.",
+		"Preferred the most recently accessed unpinned tab when deduplicating multiple open tabs of the same note."
 	],
 	"tip": "",
 	"thanks": "Thank you for using New Tab Link Router.",
